@@ -199,7 +199,20 @@ export function Memory({
   onBack: () => void; onRestart: () => void; fire: Fire;
 }) {
   const [confettiKey, setConfettiKey] = useState(0);
+  const [timeClicks, setTimeClicks] = useState(0);
+  const [shaking, setShaking] = useState(false);
   const top = useRef<HTMLDivElement>(null);
+
+  const handleNeedTime = () => {
+    setAnswer("time");
+    if (timeClicks === 0) {
+      setTimeClicks(1);
+      setShaking(true);
+      setTimeout(() => setShaking(false), 450);
+    } else {
+      setTimeClicks(2);
+    }
+  };
   return (
     <div ref={top} className="flex flex-col items-center text-center">
       {answer === "yes" && confettiKey > 0 && <Confetti key={confettiKey} />}
@@ -233,16 +246,33 @@ export function Memory({
           >
             I forgive you ❤️
           </button>
-          <button type="button" aria-pressed={answer === "time"} className={btnSecondary} onClick={() => setAnswer("time")}>
-            I need a little time 🤍
-          </button>
+          {timeClicks < 2 && (
+            <button
+              type="button"
+              aria-pressed={answer === "time"}
+              className={`${btnSecondary} ${shaking ? "animate-shake" : ""}`}
+              onClick={handleNeedTime}
+            >
+              I need a little time 🤍
+            </button>
+          )}
         </div>
         <div aria-live="polite" className="min-h-0">
           {answer && (
-            <p key={answer} className="mx-auto mt-8 max-w-lg animate-fade-up rounded-2xl bg-cream/80 px-6 py-5 font-serif text-xl italic text-burgundy">
+            <p
+              key={`${answer}-${timeClicks}`}
+              role={answer === "time" ? "alert" : undefined}
+              className={`mx-auto mt-8 max-w-lg animate-fade-up rounded-2xl px-6 py-5 font-serif text-xl italic ${
+                answer === "yes"
+                  ? "bg-cream/80 text-burgundy"
+                  : "border border-destructive/30 bg-destructive/10 text-destructive"
+              }`}
+            >
               {answer === "yes"
                 ? "Thank you for hearing me out, my love. ❤️ I'll do my best to show you through my actions."
-                : "Of course, my love. Take all the time you need. I respect your feelings, and I'll be here when you're ready. 🤍"}
+                : timeClicks === 1
+                  ? "GHALAT JAWAB, TryAgain!"
+                  : "Boht Hogya 😡"}
             </p>
           )}
         </div>

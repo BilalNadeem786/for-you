@@ -115,6 +115,11 @@
 @keyframes burst { 0% { transform: translate(-50%,-50%) scale(.4); opacity: 1;} 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; } }
 @keyframes confetti { 0% { transform: translateY(-10vh) rotate(0); opacity: 1;} 100% { transform: translateY(105vh) rotate(var(--r)); opacity: .9; } }
 @keyframes sway { 0%,100% { transform: rotate(-6deg);} 50% { transform: rotate(6deg);} }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%, 45%, 75% { transform: translateX(-7px); }
+  30%, 60%, 90% { transform: translateX(7px); }
+}
 
 @utility animate-float-up { animation: float-up linear infinite; }
 @utility animate-twinkle { animation: twinkle 4s ease-in-out infinite; }
@@ -123,6 +128,7 @@
 @utility animate-burst { animation: burst 0.9s ease-out forwards; }
 @utility animate-confetti { animation: confetti linear forwards; }
 @utility animate-sway { animation: sway 5s ease-in-out infinite; transform-origin: bottom center; }
+@utility animate-shake { animation: shake 0.45s ease-in-out; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
